@@ -51,8 +51,7 @@ Le composant est intégré au portail de notification de l'Agence Bio pour propo
 
 Le code source se situe dans [`widget/`](widget/).
 
-La variable d'environnement `VUE_APP_NOTIFICATIONS_AB_SAMPLE_WEBCOMPONENT_TOKEN` doit être configurée avec un jeton valide.
-
+La variable d'environnement `VUE_APP_NOTIFICATIONS_AB_SAMPLE_WEBCOMPONENT_TOKEN` doit être configurée avec un jeton valide dans `.env.local`.
 La clé publique de vérification doit être installée côté API via la variable d'environnement `NOTIFICATIONS_AB_PUBLIC_KEY`.
 
 ```sh

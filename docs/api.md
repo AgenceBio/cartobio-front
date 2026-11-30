@@ -23,18 +23,15 @@ par le développement du bio comme levier d'action de santé publique, [**demand
 
 Le **jeton d'accès ouvre l'accès aux données**.
 
-Voici un jeton de test ; il rend fonctionnels les exemples ci-après:
-
-```
-eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJvY0lkIjowLCJ0ZXN0Ijp0cnVlfQ.NL050Bt_jMnQ6WLcqIbmwGJkaDvZ0PIAZdCKTNF_-sSTiTw5cijPGm6TwUSCWEyQUMFvI1_La19TDPXsaemDow
-```
+Dans les exemples ci-après, remplacez `<votre-jeton>` par le jeton qui vous a été transmis.
+Ne publiez jamais un jeton : il donne accès aux données.
 
 ## Authentification des requêtes
 
 Illustration du passage du jeton dans une requête vers l'API :
 
 ```bash
-$ CARTOBIO_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJvY0lkIjowLCJ0ZXN0Ijp0cnVlfQ.B7elZEHGsKYwWxDNWalnwU7L1ZkdAjQVeAo0Hi4VsB4"
+$ CARTOBIO_TOKEN="<votre-jeton>"
 
 $ curl -H "Authorization: Bearer ${CARTOBIO_TOKEN}" https://cartobio.agencebio.org/api/v1/test
 ```

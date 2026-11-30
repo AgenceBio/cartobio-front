@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
     },
 
     build: {
-      sourcemap: true,
+      sourcemap: false,
       cssMinify: "esbuild",
       rolldownOptions: {
         output: {

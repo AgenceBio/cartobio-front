@@ -504,6 +504,22 @@ export const useCartoBioStorage = defineStore("storage", () => {
     { deep: true },
   );
 
+  const owner = useLocalStorage("offlineOwner", "");
+  const hasPendingSync = computed(() => Object.keys(syncQueues.value).length > 0);
+
+  function $reset() {
+    operatorsStorage.value = {};
+    recordsStorage.value = {};
+    syncQueues.value = {};
+    conflicts.value.clear();
+    dateConflicts.value.clear();
+  }
+
+  function claim(userId) {
+    if (owner.value && owner.value !== String(userId)) $reset();
+    owner.value = String(userId);
+  }
+
   return {
     // storage ref
     operatorsStorage,
@@ -513,6 +529,7 @@ export const useCartoBioStorage = defineStore("storage", () => {
     operators,
     records,
     online,
+    hasPendingSync,
     // state ref
     conflicts,
     dateConflicts,
@@ -523,5 +540,7 @@ export const useCartoBioStorage = defineStore("storage", () => {
     sync,
     resolveConflict,
     cancelConflict,
+    claim,
+    $reset,
   };
 });

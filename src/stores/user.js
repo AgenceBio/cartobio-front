@@ -106,6 +106,8 @@ export const useUserStore = defineStore("user", () => {
     refreshing ??= refreshApi()
       .then(async ({ token: accessToken }) => {
         const profile = await verifyToken(accessToken);
+        const { useCartoBioStorage } = await import("@/stores/storage.js");
+        useCartoBioStorage().claim(profile.id);
         login(profile, accessToken);
         return accessToken;
       })

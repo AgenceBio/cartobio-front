@@ -72,7 +72,7 @@ export default class BaseExporter {
       }
     }
 
-    return sheet_to_csv(sheet, { FS: "\t" });
+    return sheet_to_csv(neutralizeFormulas(sheet), { FS: "\t" });
   }
 
   async toClipboard() {
@@ -84,6 +84,17 @@ export default class BaseExporter {
     }
     return navigator.clipboard.writeText(data);
   }
+}
+
+export function neutralizeFormulas(sheet) {
+  for (const key in sheet) {
+    const cell = sheet[key];
+    if (cell?.t === "s" && /^[=+\-@\t\r]/.test(cell.v)) {
+      cell.v = `'${cell.v}`;
+      if (cell.w !== undefined) cell.w = cell.v;
+    }
+  }
+  return sheet;
 }
 
 /**

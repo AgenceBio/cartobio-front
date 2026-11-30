@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { generateAutresInfos } from "./BaseExporter.js";
+import { generateAutresInfos, neutralizeFormulas } from "./BaseExporter.js";
 
 describe("generateAutresInfos", () => {
   test("with two features and one culture each", () => {
@@ -175,5 +175,24 @@ describe("generateAutresInfos", () => {
     expect(generateAutresInfos(features, { pivot: "01.13.41.1", withDate: false, withNotes: false })).toBe(
       "1.1, Chantenay à cœur rouge / Nantaise de Grasseval ; 1.2",
     );
+  });
+});
+
+describe("neutralizeFormulas", () => {
+  test("préfixe les textes interprétables comme formules, laisse le reste intact", () => {
+    const sheet = {
+      "!ref": "A1:D1",
+      A1: { t: "s", v: '=HYPERLINK("http://x")' },
+      B1: { t: "s", v: "@SUM(1)", w: "@SUM(1)" },
+      C1: { t: "s", v: "Blé tendre" },
+      D1: { t: "n", v: -3 },
+    };
+
+    neutralizeFormulas(sheet);
+
+    expect(sheet.A1.v).toBe('\'=HYPERLINK("http://x")');
+    expect(sheet.B1).toEqual({ t: "s", v: "'@SUM(1)", w: "'@SUM(1)" });
+    expect(sheet.C1.v).toBe("Blé tendre");
+    expect(sheet.D1.v).toBe(-3);
   });
 });

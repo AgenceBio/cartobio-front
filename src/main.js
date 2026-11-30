@@ -90,8 +90,8 @@ app
     enableHeartBeatTimer: 15,
     trackerUrl: "https://matomo.agencebio.org/matomo.php",
     trackerScriptUrl: "https://matomo.agencebio.org/matomo.js",
-    trackSiteSearch: (to) => (to.path === "/certification/exploitations" && to.query.search) || null,
-    preInitActions: [["setExcludedQueryParams", ["token"]]],
+    disableCookies: true,
+    preInitActions: [["setExcludedQueryParams", ["token", "search"]]],
   });
 
 // this is sync because we need to know the user role before rendering the app
@@ -214,6 +214,11 @@ router.beforeEach(async (to) => {
   }
 
   if (to.path === "/logout") {
+    const { useCartoBioStorage } = await import("@/stores/storage.js");
+    const storage = useCartoBioStorage();
+    await storage.sync().catch(() => {});
+    if (!storage.hasPendingSync) storage.$reset();
+
     const logouturl = await userStore.logout();
     window.location.href = logouturl.data.logoutUrl;
     return false;
