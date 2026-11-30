@@ -16,13 +16,8 @@ meta:
           <ul>
             <li><router-link to="/">Accueil (grand public)</router-link></li>
             <li><router-link to="/pro">Professionnels</router-link></li>
+            <li><router-link to="/projet">À propos</router-link></li>
           </ul>
-          <div class="subsection">
-            <h3>Qu'est ce que Cartobio ?</h3>
-            <ul>
-              <li><router-link to="/projet">À propos</router-link></li>
-            </ul>
-          </div>
           <ul>
             <li>
               <router-link to="/login" aria-label="Se connecter au service CartoBio">Connexion</router-link>
