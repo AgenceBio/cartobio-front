@@ -354,38 +354,10 @@
                 <router-link v-if="!isAdmin" to="/" class="fr-nav__link"> Accueil </router-link>
               </li>
               <li class="fr-nav__item">
-                <button
-                  id="navigation-01"
-                  :aria-expanded="isOpenCartoBio"
-                  aria-controls="navigation-01"
-                  type="button"
-                  class="fr-nav__btn"
-                  @click="toggleCartoBio"
-                  :aria-current="isActive('/projet') || isActive('/stats') ? 'page' : undefined"
-                >
-                  Qu'est ce que CartoBio ?
-                </button>
-                <div
-                  class="fr-collapse fr-menu"
-                  id="navigation-01"
-                  :class="{ 'fr-collapse--expanded': isOpenCartoBio }"
-                >
-                  <ul class="fr-menu__list">
-                    <li>
-                      <router-link id="navigation-item-01-1" to="/projet" class="fr-nav__link" @click="closeAllMenus"
-                        >A propos
-                      </router-link>
-                    </li>
-                    <li>
-                      <router-link id="navigation-item-01-2" to="/stats" class="fr-nav__link" @click="closeAllMenus"
-                        >Les chiffres</router-link
-                      >
-                    </li>
-                  </ul>
-                </div>
+                <router-link to="/pro" class="fr-nav__link"> Professionnels </router-link>
               </li>
               <li class="fr-nav__item">
-                <router-link to="/pro" class="fr-nav__link"> Professionnels </router-link>
+                <router-link to="/projet" class="fr-nav__link"> À propos </router-link>
               </li>
               <li class="fr-nav__item">
                 <button
@@ -577,7 +549,6 @@ const route = useRoute();
 const online = useOnline();
 const isMobile = useIsMobile();
 
-const isOpenCartoBio: Ref<boolean> = ref<boolean>(false);
 const isOpenHelp: Ref<boolean> = ref<boolean>(false);
 const isOpenHelpOc: Ref<boolean> = ref<boolean>(false);
 const isOpenHelpAgri: Ref<boolean> = ref<boolean>(false);
@@ -626,18 +597,11 @@ function getName(): string {
 }
 
 const closeAllMenus = () => {
-  isOpenCartoBio.value = false;
   isOpenHelp.value = false;
   isOpenHelpOc.value = false;
   isOpenHelpAgri.value = false;
   isMonEspaceOpen.value = false;
   dropdownIsOpen.value = false;
-};
-
-const toggleCartoBio = () => {
-  const wasOpen = isOpenCartoBio.value;
-  closeAllMenus();
-  isOpenCartoBio.value = !wasOpen;
 };
 
 const toggleHelp = () => {
