@@ -47,7 +47,7 @@
     "jsts": "^2.12.1",
     "ol": "^10.11.0",
     "ol-ext": "^4.0.39",
-    "ol-mapbox-style": "^13.9.0",
+    "ol-mapbox-style": "^13.10.0",
     "pinia": "^4.1.0",
     "proj4": "^2.23.0",
     "remixicon": "^4.9.1",
