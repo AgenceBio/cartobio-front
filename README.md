@@ -81,17 +81,7 @@ Les fichiers produits sont dans le répertoire `dist`.
 
 ## Déploiement
 
-### Environnement de test
-
-Chaque commit/push sur la branche `test` déploie en test : [Build and deploy (test)](https://github.com/AgenceBio/cartobio-front/actions/workflows/test.yml)
-
-### Environnement de préproduction
-
-Chaque commit/push sur la branche `v3` déploie en préproduction : [Build and deploy (staging)](https://github.com/AgenceBio/cartobio-front/actions/workflows/staging.yml)
-
-### Environnement de production
-
-Chaque nouveau tag `v3.*` déploie en production : [Build and deploy (production)](https://github.com/AgenceBio/cartobio-front/actions/workflows/deploy.yml)
+Les GitHub Actions ne déploient plus le front.
 
 Pour créer un tag :
 
