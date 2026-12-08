@@ -71,7 +71,7 @@
     "autoprefixer": "^10.6.2",
     "eslint": "^10.14.0",
     "eslint-plugin-vue": "^10.11.1",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "postcss-preset-env": "^11.6.3",
     "prettier": "^3.9.10",
