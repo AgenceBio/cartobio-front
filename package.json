@@ -52,7 +52,7 @@
     "proj4": "^2.23.0",
     "remixicon": "^4.9.1",
     "reproject": "^1.2.7",
-    "vue": "^3.5.46",
+    "vue": "^3.5.47",
     "vue-matomo": "^4.2.0",
     "vue-router": "^5.6.1",
     "vue3-toastify": "^0.2.9",
