@@ -322,6 +322,17 @@
         </div>
       </div>
 
+      <div class="fr-notice fr-notice--warning" v-if="new Date() < new Date('2027-01-05')">
+        <div class="fr-container">
+          <div class="fr-notice__body">
+            <p class="fr-notice__title">
+              Une maintenance de CartoBio est prévue le 4 janvier 2027, le service ne sera pas disponible. Merci de
+              votre compréhension.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div class="fr-notice fr-notice--info" v-if="maintenance">
         <div class="fr-container">
           <div class="fr-notice__body">
