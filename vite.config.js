@@ -36,7 +36,6 @@ export default defineConfig(({ mode }) => {
               ) {
                 return "framework";
               }
-              if (id.includes("@sentry/vue")) return "sentry";
               if (id.includes("proj4")) return "proj4";
             }
           },

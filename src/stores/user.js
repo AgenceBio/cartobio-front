@@ -1,5 +1,4 @@
 import { defineStore } from "pinia";
-import * as Sentry from "@sentry/vue";
 import { computed, ref, watch } from "vue";
 import { setAuthorization, setTokenRefresher } from "@/api/client";
 import { logoutApi, refreshApi, verifyToken } from "@/api/endpoints/auth.api";
@@ -162,12 +161,6 @@ export const useUserStore = defineStore("user", () => {
   setTokenRefresher(refresh);
   watch(user, () => {
     setCustomDimension(CUSTOM_DIMENSION_ROLE, roles.value.join(", "));
-
-    if (user.value) {
-      Sentry.setUser({ id: user.value.id });
-    } else {
-      Sentry.setUser(null);
-    }
   });
 
   return {

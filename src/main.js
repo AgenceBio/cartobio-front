@@ -2,7 +2,6 @@ import { createApp, h, ref } from "vue";
 import { createPinia } from "pinia";
 import { createRouter, createWebHistory } from "vue-router";
 import { createHead } from "@unhead/vue/client";
-import * as Sentry from "@sentry/vue";
 import routes from "~pages";
 import Matomo from "vue-matomo";
 import Vue3Toastify, { toast as toastify } from "vue3-toastify";
@@ -10,13 +9,11 @@ import "vue3-toastify/dist/index.css";
 import tooltip from "./tooltip.js";
 
 import App from "./App.vue";
-import { version } from "../package.json";
 import toast from "@/utils/toast.js";
 import { AxiosError } from "axios";
 import { useUserStore } from "@/stores/user.js";
 
 const { VUE_APP_MATOMO_SITE_ID: siteId = "58", VUE_APP_API_ENDPOINT } = import.meta.env;
-const { VUE_APP_SENTRY_DSN } = import.meta.env;
 
 const app = createApp(App);
 app.directive("tooltip", tooltip);
@@ -39,32 +36,6 @@ const router = createRouter({
     }
   },
 });
-
-if (import.meta.env.PROD && VUE_APP_SENTRY_DSN) {
-  let release = version.replace("v", "");
-
-  if (import.meta.env.VUE_APP_ENVIRONMENT !== "production") {
-    release = `${release}-dev-${import.meta.env.VUE_APP_GIT_COMMIT_SHA}`;
-  }
-
-  try {
-    Sentry.init({
-      app,
-      dsn: VUE_APP_SENTRY_DSN,
-      environment: import.meta.env.VUE_APP_ENVIRONMENT,
-      integrations: [
-        Sentry.browserTracingIntegration({
-          router,
-        }),
-      ],
-      logErrors: true,
-      tracesSampleRate: 0.3,
-      release,
-    });
-  } catch (error) {
-    console.error("Failed to initialize Sentry client %o", error);
-  }
-}
 
 app
   .use(router)
