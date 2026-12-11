@@ -58,7 +58,7 @@
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@agencebio/cartobio-types": "file:vendor/agencebio-cartobio-types-2.0.0.tgz",
+    "@agencebio/cartobio-types": "^2.0.0",
     "@eslint/js": "^10.0.1",
     "@pinia/testing": "^2.0.2",
     "@testing-library/vue": "^8.1.0",
