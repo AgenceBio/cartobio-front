@@ -117,6 +117,10 @@ router.beforeEach(async (to) => {
     isRouteLoading.value = true;
   }, 500);
 
+  if (userStore.isLogged && !userStore.token) {
+    await userStore.refresh();
+  }
+
   // Preload stores for checking permissions
   try {
     if (to.params.recordId) {

@@ -144,7 +144,10 @@ export const useFeaturesSetsStore = defineStore("features-sets", () => {
                 return true;
               }
 
-              return f.properties.cultures.map(({ id, CPF, TYPE, GF }, i) => [id ?? i, !CPF && !TYPE && !GF]);
+              return f.properties.cultures.map(({ id, CPF, TYPE = f.properties.CODE_CULTURE, GF }, i) => [
+                id ?? i,
+                !CPF && !TYPE && !GF,
+              ]);
             },
           },
         ],
@@ -162,7 +165,7 @@ export const useFeaturesSetsStore = defineStore("features-sets", () => {
                 return false;
               }
 
-              return f.properties.cultures.map(({ id, CPF, TYPE, GF }, i) => {
+              return f.properties.cultures.map(({ id, CPF, TYPE = f.properties.CODE_CULTURE, GF }, i) => {
                 if (!CPF && (TYPE || GF)) {
                   return [id ?? i, true];
                 }

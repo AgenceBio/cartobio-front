@@ -157,7 +157,9 @@ export function generateAutresInfos(
           [
             // if we refine on a given culture, we certainly have a cell with its label
             // so we don't make it redundant
-            pivot || initialCulture === c.CPF || !withCulture ? "" : cultureLabel(c, { withCode }),
+            pivot || initialCulture === c.CPF || !withCulture
+              ? ""
+              : cultureLabel({ TYPE: feature.properties.CODE_CULTURE, ...c }, { withCode }),
             withVariete && c.variete ? c.variete : "",
             withDate && c.date_semis ? `semis le ${dateFmnt.format(new Date(c.date_semis))}` : "",
             withSurface && c.surface ? `${c.surface}ha` : "",

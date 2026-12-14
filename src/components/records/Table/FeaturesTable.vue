@@ -26,7 +26,7 @@
       <button class="fr-btn" title="Rechercher">Rechercher une parcelle</button>
     </div>
   </div>
-  <div class="fr-grid-row fr-grid-row--middle liste-filtre fr-mb-3v">
+  <div class="fr-grid-row fr-grid-row--middle liste-filtre fr-mb-3v" v-if="tags.some((t) => t.required)">
     <b>Filtrer</b>
     <button
       :key="id"
