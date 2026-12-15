@@ -36,7 +36,7 @@
     "@turf/union": "^7.4.0",
     "@unhead/vue": "^3.5.5",
     "@vueuse/core": "^14.4.0",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "chart.js": "^4.6.2",
     "dayjs": "^1.11.23",
     "driver.js": "^1.14.0",
