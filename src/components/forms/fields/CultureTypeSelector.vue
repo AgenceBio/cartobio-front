@@ -209,6 +209,14 @@ watch(
   },
 );
 
+watch(
+  () => props.modelValue,
+  () => {
+    const libelle = requirePrecision.value ? "" : fromCodeCpf(props.modelValue)?.libelle_code_cpf;
+    if (libelle && libelle !== query.value) autocompleteProps.value?.setQuery(libelle);
+  },
+);
+
 onMounted(() => {
   if (!props.disabledInput) {
     createAutocomplete();

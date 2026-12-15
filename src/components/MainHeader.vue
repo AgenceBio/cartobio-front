@@ -112,6 +112,11 @@
                           Aide
                         </a>
                       </li>
+                      <li class="fr-menu__item" v-if="isAdmin">
+                        <router-link to="/verification" class="fr-nav__link" @click="closeDropdown">
+                          Vérifier une attestation
+                        </router-link>
+                      </li>
                       <li class="fr-menu__item">
                         <strong class="header-top">Mon compte</strong>
                       </li>
@@ -187,6 +192,11 @@
                       id="navigation-espace"
                     >
                       <ul class="fr-menu__list">
+                        <li class="fr-menu__item" v-if="isAdmin">
+                          <router-link to="/verification" class="fr-nav__link" @click="closeMonEspace">
+                            Vérifier une attestation
+                          </router-link>
+                        </li>
                         <li class="fr-menu__item">
                           <button class="fr-nav__link" @click="resetTuto">Revoir le tutoriel</button>
                         </li>
@@ -344,6 +354,7 @@
             !isActive('/exploitations/*') &&
             !isActive('/exploitations') &&
             !isActive('/suivi-api') &&
+            !isActive('/verification') &&
             !isOnExploitationsPage)
         "
       >
@@ -402,7 +413,12 @@
       <div
         class="fr-container"
         v-if="
-          isOc && !isMobile && (isActive('/certification/*') || isActive('/exploitations/*') || isActive('/suivi-api'))
+          (isOc || isAdmin) &&
+          !isMobile &&
+          (isActive('/certification/*') ||
+            isActive('/exploitations/*') ||
+            isActive('/suivi-api') ||
+            isActive('/verification'))
         "
       >
         <nav class="fr-nav" id="header-navigation" role="navigation" aria-label="Menu principal">
@@ -426,6 +442,14 @@
                 class="fr-nav__link"
                 :aria-current="isActive('/suivi-api') ? 'page' : undefined"
                 >Suivi des envois API</router-link
+              >
+            </li>
+            <li class="fr-nav__item" v-if="isAdmin">
+              <router-link
+                to="/verification"
+                class="fr-nav__link"
+                :aria-current="isActive('/verification') ? 'page' : undefined"
+                >Vérifier une attestation</router-link
               >
             </li>
             <li class="fr-nav__item">

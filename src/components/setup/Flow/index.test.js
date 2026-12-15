@@ -15,14 +15,7 @@ import { sources } from "@/referentiels/imports.js";
 
 const pinia = createTestingPinia({ createSpy: vi.fn });
 
-const activeSources = [
-  sources.TELEPAC,
-  sources.GEOFOLIA,
-  sources.RPG,
-  sources.CVI,
-  sources.MESPARCELLES,
-  sources.ANYGEO,
-];
+const activeSources = [sources.TELEPAC, sources.GEOFOLIA, sources.CVI, sources.MESPARCELLES, sources.ANYGEO];
 const operatorSetupActions = [
   {
     id: "source",
@@ -224,7 +217,7 @@ describe("OperatorSetupFlow", () => {
         },
       });
 
-      await wrapper.find("ul").find(".import-source-tab--anygeo").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--ANYGEO").trigger("click");
       expect(wrapper.text()).toContain(`QGIS`);
 
       axios.__createMock.post.mockResolvedValueOnce({
@@ -273,7 +266,7 @@ describe("OperatorSetupFlow", () => {
       });
 
       // Click on geofolia tab
-      await wrapper.find("ul").find(".import-source-tab--geofolia").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--GEOFOLIA").trigger("click");
       expect(wrapper.text()).toContain(`Parcelles et interventions (ZIP)`);
 
       axios.__createMock.post.mockResolvedValueOnce({
@@ -302,7 +295,7 @@ describe("OperatorSetupFlow", () => {
       axios.__createMock.head.mockResolvedValueOnce({ status: 204 });
 
       // Click on geofolia tab
-      await wrapper.find("ul").find(".import-source-tab--geofolia").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--GEOFOLIA").trigger("click");
       expect(wrapper.text()).toContain("Vérification de votre contrat");
       const form = wrapper.find("form");
 
@@ -349,7 +342,7 @@ describe("OperatorSetupFlow", () => {
       });
 
       // Click on geofolia tab
-      await wrapper.find("ul").find(".import-source-tab--geofolia").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--GEOFOLIA").trigger("click");
 
       axios.__createMock.head.mockResolvedValueOnce({ status: 404 });
       await flushPromises();
@@ -375,7 +368,7 @@ describe("OperatorSetupFlow", () => {
 
       axios.__createMock.post.mockRejectedValueOnce(error);
 
-      await wrapper.find("ul").find(".import-source-tab--geofolia").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--GEOFOLIA").trigger("click");
       await wrapper.find('input[type="file"]').setValue("");
       await flushPromises();
 
@@ -398,7 +391,7 @@ describe("OperatorSetupFlow", () => {
         },
       });
 
-      await wrapper.find("ul").find(".import-source-tab--geofolia").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--GEOFOLIA").trigger("click");
 
       const error = new AxiosError("Server is down");
       error.response = { status: 500 };
@@ -421,7 +414,7 @@ describe("OperatorSetupFlow", () => {
       });
 
       // Click on mesparcelles tab
-      await wrapper.find("ul").find(".import-source-tab--mesparcelles").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--MES_PARCELLES").trigger("click");
       expect(wrapper.text()).toContain(`Sélectionner mon export MesParcelles (service Telepac)`);
 
       axios.__createMock.post.mockResolvedValueOnce({
@@ -449,7 +442,7 @@ describe("OperatorSetupFlow", () => {
       error.response = { status: 400 };
       axios.__createMock.post.mockRejectedValueOnce(error);
 
-      await wrapper.find("ul").find(".import-source-tab--mesparcelles").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--MES_PARCELLES").trigger("click");
       await wrapper.find('input[type="file"]').setValue("");
       await flushPromises();
 
@@ -472,7 +465,7 @@ describe("OperatorSetupFlow", () => {
         },
       });
 
-      await wrapper.find("ul").find(".import-source-tab--mesparcelles").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--MES_PARCELLES").trigger("click");
 
       const error = new AxiosError("Server is down");
       error.response = { status: 500 };
@@ -482,62 +475,6 @@ describe("OperatorSetupFlow", () => {
       await flushPromises();
 
       expect(wrapper.text()).toContain("Erreur inconnue, merci de réessayer plus tard.");
-    });
-  });
-
-  describe("RPG import", () => {
-    it("should render tab content for RPG when selected", async () => {
-      const wrapper = mount(OperatorSetupFlow, {
-        props: {
-          actions: operatorSetupActions,
-          flowId: "source",
-          operator: operator,
-        },
-      });
-
-      // Click on rpg tab
-      await wrapper.find("ul").find(".import-source-tab--rpg").trigger("click");
-      expect(wrapper.text()).toContain(`Vous pouvez importer le dernier Registre parcellaire graphique (RPG) instruit`);
-    });
-
-    it("should handle incorrect PACAGE numbers", async () => {
-      const wrapper = mount(OperatorSetupFlow, {
-        props: {
-          actions: operatorSetupActions,
-          flowId: "source",
-          operator: operator,
-        },
-      });
-
-      // Click on rpg tab
-      await wrapper.find("ul").find(".import-source-tab--rpg").trigger("click");
-      await wrapper.find("#input-pacage").setValue("12345");
-      await wrapper.find(".fr-btn").trigger("click");
-      expect(wrapper.text()).toContain(`Le numéro de PACAGE est composé de minimum 7 chiffres.`);
-    });
-
-    it("should handle correct PACAGE numbers", async () => {
-      const wrapper = mount(OperatorSetupFlow, {
-        props: {
-          actions: operatorSetupActions,
-          flowId: "source",
-          operator: operator,
-        },
-      });
-
-      axios.__createMock.get.mockResolvedValueOnce({
-        data: featureCollectionFixture,
-      });
-
-      // Click on rpg tab
-      await wrapper.find("ul").find(".import-source-tab--rpg").trigger("click");
-      await wrapper.find("#input-pacage").setValue("012345678");
-      await wrapper.find(".fr-btn").trigger("click");
-      await flushPromises();
-
-      expect(axios.__createMock.get).toHaveBeenCalledOnce();
-      const confirmBtn = await wrapper.find(".fr-btn");
-      expect(confirmBtn.exists()).toEqual(true);
     });
   });
 
@@ -563,7 +500,7 @@ describe("OperatorSetupFlow", () => {
       error.response = { status: 401, data: { error: "EVV et SIRET non correspondants" } };
       axios.__createMock.get.mockRejectedValueOnce(error);
 
-      await wrapper.find("ul").find(".import-source-tab--cvi").trigger("click");
+      await wrapper.find("ul").find(".import-source-tab--CVI").trigger("click");
 
       wrapper.getComponent(CviComponent);
       await wrapper.find("#ncvi-evv").setValue("99999");

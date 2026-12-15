@@ -15,8 +15,7 @@ describe("Notification", () => {
       data: {
         /* contains { "numeroBio": "30022", "userId": 151243 } */
         operator: operator,
-        token:
-          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEyMzQ1Njc4OTAiLCJudW1lcm9CaW8iOiIzMDAyMiJ9.aUCeFG3apcJB7DG6TbHPo3mfIZ8xuuELSF25ZfXXBj4",
+        token: "jeton-factice",
       },
     });
   });

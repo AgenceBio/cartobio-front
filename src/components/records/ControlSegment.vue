@@ -32,13 +32,10 @@
 
 <script setup>
 defineProps({
-  modelValue: String,
   id: { type: String, default: "tab" },
 });
 
-defineEmits(["update:modelValue"]);
-
-const model = defineModel();
+const model = defineModel({ type: String });
 </script>
 
 <style scoped>

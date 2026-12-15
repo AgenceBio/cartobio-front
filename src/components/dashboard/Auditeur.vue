@@ -90,7 +90,7 @@
 import { onMounted, ref } from "vue";
 import Spinner from "@/components/widgets/Spinner.vue";
 import { useUserStore } from "@/stores/user";
-import { getUserOperatorsForDashboard } from "@/cartobio-api";
+import { getUserOperatorsForDashboard } from "@/api/endpoints/operators.api";
 import { useOperatorStore } from "@/stores/operator";
 import OperatorCard from "@/components/operator/Card.vue";
 
@@ -172,9 +172,7 @@ function checkIfDisabled(operator) {
       .catch(() => {
         operatorDisabled.value[operator.numeroBio] = true;
       });
-  }
-
-  if (user.organismeCertificateur && operator.organismeCertificateur.id !== user.organismeCertificateur.id) {
+  } else if (user.organismeCertificateur && operator.organismeCertificateur.id !== user.organismeCertificateur.id) {
     operatorStore
       .getOperator(operator.numeroBio)
       .then((res) => {

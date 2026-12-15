@@ -642,6 +642,7 @@ watch(
   () => {
     if (props.data) return;
     features.value = new GeoJSON().readFeatures(store.collection);
+    features.value.forEach((f) => f.set("selected", store.selectedIds.map(String).includes(String(f.getId()))));
     if (vectorSource.value) {
       vectorSource.value.clear();
       vectorSource.value.addFeatures(features.value as Feature[]);

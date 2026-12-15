@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
     },
 
     build: {
-      sourcemap: true,
+      sourcemap: false,
       cssMinify: "esbuild",
       rolldownOptions: {
         output: {
@@ -36,7 +36,6 @@ export default defineConfig(({ mode }) => {
               ) {
                 return "framework";
               }
-              if (id.includes("@sentry/vue")) return "sentry";
               if (id.includes("proj4")) return "proj4";
             }
           },

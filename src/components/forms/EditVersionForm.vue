@@ -142,7 +142,7 @@ function save() {
 
       <div v-if="datesCertificationConflict" class="fr-alert fr-alert--error fr-mb-2w">
         <p class="fr-text--sm">
-          La date de début de validé du certificat doit être antérieure à la date de fin de validité de celui-ci.
+          La date de début de validité du certificat doit être antérieure à la date de fin de validité de celui-ci.
         </p>
       </div>
     </form>

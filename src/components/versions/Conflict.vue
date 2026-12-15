@@ -32,8 +32,7 @@ const modalRecordId = ref(null);
     <ul v-if="storage.dateConflicts.size">
       <li v-for="dateConflict in storage.dateConflicts" :key="dateConflict">
         <span class="fr-text--bold">
-          {{ storage.operators[storage.records[dateConflict].numerobio].operator.nom }} </span
-        ><br />
+          {{ storage.operators[storage.records[dateConflict].numerobio].operator.nom }} </span><br />
         La version
         <span class="fr-text--bold">
           <router-link :to="`/exploitations/${storage.records[dateConflict].numerobio}/${dateConflict}`">

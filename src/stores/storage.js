@@ -1,7 +1,14 @@
 import { defineStore } from "pinia";
+import { sources } from "@/referentiels/imports.js";
 import { computed, ref, watch } from "vue";
 import { useLocalStorage, useOnline } from "@vueuse/core";
-import { apiClient, createOperatorRecord } from "@/cartobio-api.js";
+import {
+  createOperatorRecord,
+  deleteParcelle,
+  updateFeature,
+  updateFeatureCollection,
+  updateRecordInfo,
+} from "@/api/endpoints/audits.api";
 import { legalProjectionSurface } from "@/utils/features.js";
 import { AxiosError } from "axios";
 import toast from "@/utils/toast.js";
@@ -71,24 +78,21 @@ class SyncQueue {
     let result;
     switch (op.action) {
       case SyncOperation.ACTIONS.RECORD_INFO:
-        result = await apiClient.patch(`/v2/audits/${recordId}`, op.payload, config);
+        result = await updateRecordInfo(recordId, op.payload, config);
         break;
       case SyncOperation.ACTIONS.DELETE_FEATURE:
-        result = await apiClient.delete(`/v2/audits/${recordId}/parcelles/${op.featureId}`, {
-          data: op.payload,
-          ...config,
-        });
+        result = await deleteParcelle(recordId, op.featureId, op.payload, config);
         break;
       case SyncOperation.ACTIONS.UPDATE_FEATURE:
-        result = await apiClient.patch(`/v2/audits/${recordId}/parcelles/${op.featureId}`, op.payload, config);
+        result = await updateFeature(recordId, op.payload, op.featureId, config);
         break;
       case SyncOperation.ACTIONS.UPDATE_COLLECTION:
-        result = await apiClient.patch(`/v2/audits/${recordId}/parcelles`, op.payload, config);
+        result = await updateFeatureCollection(recordId, op.payload, config);
         break;
     }
 
     this.operations.shift();
-    return new Date(result.data.updated_at);
+    return new Date(result.updated_at);
   }
 
   /**
@@ -218,7 +222,8 @@ export const useCartoBioStorage = defineStore("storage", () => {
         numeroBio,
         {
           operator,
-          records: recordsSummary?.map((r) => {
+          // localStorage peut contenir une valeur non-tableau (ancienne réponse non parsée)
+          records: (Array.isArray(recordsSummary) ? recordsSummary : []).map((r) => {
             if (!syncQueues.value[r.record_id]) return r;
             const updatedRecord = records.value[r.record_id];
             if (!updatedRecord) return r;
@@ -378,7 +383,7 @@ export const useCartoBioStorage = defineStore("storage", () => {
         certification_date_fin: record.certification_date_fin,
         metadata: {
           provenance: window.location.host,
-          source: "Copie lors de la résolution de conflits",
+          source: sources.COPIE_CONFLIT,
           copy_of: record.record_id,
         },
         audit_date: null,
@@ -499,6 +504,22 @@ export const useCartoBioStorage = defineStore("storage", () => {
     { deep: true },
   );
 
+  const owner = useLocalStorage("offlineOwner", "");
+  const hasPendingSync = computed(() => Object.keys(syncQueues.value).length > 0);
+
+  function $reset() {
+    operatorsStorage.value = {};
+    recordsStorage.value = {};
+    syncQueues.value = {};
+    conflicts.value.clear();
+    dateConflicts.value.clear();
+  }
+
+  function claim(userId) {
+    if (owner.value && owner.value !== String(userId)) $reset();
+    owner.value = String(userId);
+  }
+
   return {
     // storage ref
     operatorsStorage,
@@ -508,6 +529,7 @@ export const useCartoBioStorage = defineStore("storage", () => {
     operators,
     records,
     online,
+    hasPendingSync,
     // state ref
     conflicts,
     dateConflicts,
@@ -518,5 +540,7 @@ export const useCartoBioStorage = defineStore("storage", () => {
     sync,
     resolveConflict,
     cancelConflict,
+    claim,
+    $reset,
   };
 });

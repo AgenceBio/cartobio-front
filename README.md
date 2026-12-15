@@ -4,7 +4,7 @@
 
 Cette application implémente [la maquette Figma CartoBio](https://www.figma.com/file/RpE4QhlPyV0OSSYuk5vPno/Cartobio) ainsi que le [Système de Design de l'État](https://www.systeme-de-design.gouv.fr/) avec [Vue 3](https://vuejs.org/), [Vue Router](https://router.vuejs.org/), [Vue Pages](https://github.com/hannoeru/vite-plugin-pages), [Pinia](https://pinia.vuejs.org/) et [OpenLayers](https://openlayers.org/) entre autres.
 
-Les erreurs sont centralisées avec [Sentry](https://github.com/getsentry/sentry) et les mesures pour les statistiques d'utilisation avec [Matomo](https://github.com/matomo-org/matomo).
+Les mesures pour les statistiques d'utilisation sont centralisées avec [Matomo](https://github.com/matomo-org/matomo).
 
 ## Développement
 
@@ -51,8 +51,7 @@ Le composant est intégré au portail de notification de l'Agence Bio pour propo
 
 Le code source se situe dans [`widget/`](widget/).
 
-La variable d'environnement `VUE_APP_NOTIFICATIONS_AB_SAMPLE_WEBCOMPONENT_TOKEN` doit être configurée avec un jeton valide.
-
+La variable d'environnement `VUE_APP_NOTIFICATIONS_AB_SAMPLE_WEBCOMPONENT_TOKEN` doit être configurée avec un jeton valide dans `.env.local`.
 La clé publique de vérification doit être installée côté API via la variable d'environnement `NOTIFICATIONS_AB_PUBLIC_KEY`.
 
 ```sh

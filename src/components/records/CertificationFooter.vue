@@ -10,6 +10,7 @@ import SaveAuditModal from "@/components/forms/SaveAuditForm.vue";
 import { CertificationState } from "@agencebio/cartobio-types";
 import { getTimeAgo } from "@/utils/record";
 import { useOnline } from "@vueuse/core";
+import Spinner from "@/components/widgets/Spinner.vue";
 
 const isOnline = useOnline();
 
@@ -24,12 +25,14 @@ const { operator } = operatorStore;
 const showSaveAuditModal = ref(false);
 const showCertificationModal = ref(false);
 const saveAuditAndSubmit = ref(false);
+const statusPending = ref(false);
 
 const canEndAudit = computed(
   () => permissions.canEditParcellaire && permissions.isOc && recordStore.hasFeatures && !featuresSets.hasRequiredSets,
 );
 
 function handleSaveAudit({ patch }) {
+  statusPending.value = true;
   recordStore.updateInfo({
     ...patch,
     certification_state: saveAuditAndSubmit.value
@@ -42,12 +45,14 @@ function handleSaveAudit({ patch }) {
 }
 
 function handleSendAudit() {
+  statusPending.value = true;
   recordStore.updateInfo({
     certification_state: CertificationState.PENDING_CERTIFICATION,
   });
 }
 
 function handleCertify({ patch }) {
+  statusPending.value = true;
   recordStore.updateInfo({
     ...patch,
     certification_state: CertificationState.CERTIFIED,
@@ -72,7 +77,13 @@ watch(
     if (newValue && isOnline) {
       timeAgo.value = getTimeAgo(record);
     }
+    if (newValue) statusPending.value = false;
   },
+);
+
+watch(
+  () => record.certification_state,
+  () => (statusPending.value = false),
 );
 
 onUnmounted(() => {
@@ -87,8 +98,9 @@ onUnmounted(() => {
   >
     <p style="margin: 0; text-align: left; padding: 4px 12px" class="fr-hint-text">Enregistré {{ timeAgo }}</p>
 
-    <div>
-      <template v-if="record.certification_state === CertificationState.OPERATOR_DRAFT">
+    <div role="status">
+      <Spinner v-if="statusPending && isOnline">Changement de statut en cours</Spinner>
+      <template v-else-if="record.certification_state === CertificationState.OPERATOR_DRAFT">
         <button
           v-if="permissions.canSaveAudit && permissions.isOc"
           :disabled="!canEndAudit"
