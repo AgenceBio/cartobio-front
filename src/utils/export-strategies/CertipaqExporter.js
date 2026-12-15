@@ -1,7 +1,7 @@
 import { utils, write } from "xlsx";
 import { fromCodeCpf } from "@agencebio/rosetta-cultures";
 
-import BaseExporter, { generateAutresInfos } from "@/utils/export-strategies/BaseExporter.js";
+import BaseExporter, { generateAutresInfos, neutralizeFormulas } from "@/utils/export-strategies/BaseExporter.js";
 import {
   cultureLabel,
   featureName,
@@ -281,7 +281,7 @@ class CertipaqExporter extends BaseExporter {
   getSheet = getSheet;
 
   toFileData() {
-    const sheet = this.getSheet();
+    const sheet = neutralizeFormulas(this.getSheet());
     const workbook = utils.book_new();
     utils.book_append_sheet(workbook, sheet, "Export Certipaq");
     // Cette fonction ajoute un BOM ce que sheet_to_csv ne fait pas

@@ -57,8 +57,7 @@ async function cancel() {
     </p>
     <p>
       Version : <b>{{ storage.records[recordId].version_name }}</b> de l’exploitation
-      <b>{{ storage.operators[storage.records[recordId].numerobio].operator.nom }}</b
-      ><br />
+      <b>{{ storage.operators[storage.records[recordId].numerobio].operator.nom }}</b><br />
     </p>
     <p v-if="newRecord.certification_state !== 'CERTIFIED'">
       Souhaitez-vous tout de même appliquer les changements faits hors-ligne sur cette version ?

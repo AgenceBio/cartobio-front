@@ -12,8 +12,7 @@
 
       <p>
         La plateforme Geofolink facilite le partage des données avec CartoBio si vous en donnez votre consentement.<br />
-        Cette connexion est basée sur votre SIRET, à savoir <code>{{ operator.siret }}</code
-        >.
+        Cette connexion est basée sur votre SIRET, à savoir <code>{{ operator.siret }}</code>.
       </p>
 
       <p v-if="hasCloudAccount === null">
@@ -73,7 +72,7 @@ import {
   convertGeofoliaArchiveToGeoJSON,
   checkGeofoliaAccountStatus,
   getOperatorGeofoliaFeatures,
-} from "@/cartobio-api.js";
+} from "@/api/endpoints/imports.api";
 import { sources } from "@/referentiels/imports.js";
 
 import Spinner from "@/components/widgets/Spinner.vue";

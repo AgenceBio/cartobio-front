@@ -36,12 +36,13 @@
 
 <script setup>
 import { ref } from "vue";
-import { convertGeographicalFileToGeoJSON } from "@/cartobio-api.js";
+import { convertGeographicalFileToGeoJSON } from "@/api/endpoints/imports.api";
+import { sources } from "@/referentiels/imports.js";
 
 const emit = defineEmits(["upload:start", "upload:complete"]);
 
 const fileInput = ref(null);
-const source = "anygeo";
+const source = sources.ANYGEO;
 const erreur = ref("");
 
 async function handleFileUpload() {

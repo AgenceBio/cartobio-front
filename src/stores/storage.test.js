@@ -114,3 +114,17 @@ describe("storage", () => {
     });
   });
 });
+
+describe("storage.claim()", () => {
+  it("conserve les données du même compte et purge celles d'un autre compte", async () => {
+    storage.claim(1);
+    await storage.addRecord(record.record_id);
+
+    storage.claim(1);
+    expect(storage.records).toHaveProperty(record.record_id);
+
+    storage.claim(2);
+    expect(storage.records).toEqual({});
+    expect(storage.operators).toEqual({});
+  });
+});
