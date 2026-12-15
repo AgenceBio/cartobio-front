@@ -110,7 +110,13 @@ export const useUserStore = defineStore("user", () => {
         login(profile, accessToken);
         return accessToken;
       })
-      .catch(() => null)
+      .catch((error) => {
+        if (error?.response) {
+          token.value = "";
+          user.value = {};
+        }
+        return null;
+      })
       .finally(() => (refreshing = null));
 
     return refreshing;

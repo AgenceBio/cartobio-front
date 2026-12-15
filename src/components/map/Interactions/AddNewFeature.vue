@@ -91,7 +91,7 @@
     <button
       class="fr-btn fr-btn--sm fr-icon-check-line fr-btn--icon-right"
       aria-label="Ajouter les parcelles cadastrales"
-      @click="addCadastreFeatures"
+      @click="requestAdd(cadastreToFeature)"
     >
       Ajouter
     </button>
@@ -118,7 +118,7 @@
     <button
       class="fr-btn fr-btn--sm fr-icon-check-line fr-btn--icon-right"
       aria-label="Ajouter les parcelles RPG"
-      @click="addRpgFeatures"
+      @click="requestAdd(rpgToFeature)"
     >
       Ajouter
     </button>
@@ -145,6 +145,19 @@
       required-name
     >
       <template #title>Nouvelle parcelle</template>
+    </AddParcelleModal>
+
+    <AddParcelleModal
+      v-if="queue.length"
+      :key="queue.length"
+      :feature="queue[0]"
+      @close="finishAdd"
+      @submit="submitQueued"
+      required-name
+      icon="fr-icon-add-line"
+      :data-content-name="'Modale de confirmation d\'ajout'"
+    >
+      <template #title>Nouvelle parcelle ({{ queue.length }} restante<span v-if="queue.length > 1">s</span>)</template>
     </AddParcelleModal>
 
     <CadastreFieldModal
@@ -703,82 +716,90 @@ const submitFeature = async (res: { id: string; properties: object }) => {
 
   goToEdit();
 };
-const addCadastreFeatures = async () => {
-  const format = new GeoJSON();
-  loading.value = true;
+const cadastreToFeature = (f: Feature) => {
+  const featureObj = new GeoJSON().writeFeatureObject(f);
+  featureObj.properties = {
+    NOM: `Parcelle ${f.getProperties().prefixe === "000" ? "" : f.getProperties().prefixe}${f.getProperties().section}${f.getProperties().numero}`,
+    cultures: [{ CPF: "", id: crypto.randomUUID() }],
+  };
+  return featureObj;
+};
 
-  for (const f of previewSource.getFeatures()) {
-    const featureObj = format.writeFeatureObject(f);
-    featureObj.properties = {
-      NOM: `Parcelle ${f.getProperties().prefixe === "000" ? "" : f.getProperties().prefixe}${f.getProperties().section}${f.getProperties().numero}`,
-      cultures: [{ CPF: "", id: crypto.randomUUID() }],
-    };
+const rpgToFeature = (f: Feature, i: number, all: Feature[]) => {
+  const featureObj = new GeoJSON().writeFeatureObject(f);
+  featureObj.id = crypto.randomUUID();
+  featureObj.properties = {
+    NOM: all.length > 1 ? `Parcelle RPG n°${i + 1}` : "Parcelle RPG",
+    cultures: [{ CPF: "", id: crypto.randomUUID() }],
+  };
 
-    const result = await submitNewParcelle(props.recordId, featureObj);
-
-    if (result) {
-      const newFeatures = result.parcelles.features.filter(
-        (f: CartoBioFeature) => !store.all.map((f: CartoBioFeature) => f.id).some((pa: string) => pa === f.id),
-      );
-
-      const format = new GeoJSON();
-      store.setAll(result.parcelles.features);
-
-      for (const newFeature of newFeatures) {
-        props.vectorLayer.getSource()?.addFeature(format.readFeature(newFeature) as Feature);
-      }
-
-      store.select(newFeatures.map((f) => f.id as string));
-    }
+  if (featureObj.geometry.type === "MultiPolygon") {
+    featureObj.geometry.coordinates = featureObj.geometry.coordinates[0];
+    featureObj.geometry.type = "Polygon";
   }
+  return featureObj;
+};
 
+const submitOne = async (featureObj: unknown) => {
+  const result = await submitNewParcelle(props.recordId, featureObj);
+
+  if (result) {
+    const newFeatures = result.parcelles.features.filter(
+      (f: CartoBioFeature) => !store.all.map((f: CartoBioFeature) => f.id).some((pa: string) => pa === f.id),
+    );
+
+    const format = new GeoJSON();
+    store.setAll(result.parcelles.features);
+
+    for (const newFeature of newFeatures) {
+      props.vectorLayer.getSource()?.addFeature(format.readFeature(newFeature) as Feature);
+    }
+
+    store.select(newFeatures.map((f) => f.id as string));
+  }
+};
+
+const finishAdd = () => {
+  queue.value = [];
   showCadastreModal.value = false;
+  showRPGModal.value = false;
   selectedIds.value = [];
   previewSource.clear();
   loading.value = false;
   goToEdit();
 };
 
-const addRpgFeatures = async () => {
-  const format = new GeoJSON();
-  loading.value = true;
+const queue = ref<ReturnType<typeof cadastreToFeature>[]>([]);
 
-  for (const f of previewSource.getFeatures()) {
-    const featureObj = format.writeFeatureObject(f);
-    featureObj.id = crypto.randomUUID();
-    featureObj.properties = {
-      NOM: `Parcelle RPG`,
-      cultures: [{ CPF: "", id: crypto.randomUUID() }],
-    };
+const requestAdd = async (
+  toFeature: (f: Feature, i: number, all: Feature[]) => ReturnType<typeof cadastreToFeature>,
+) => {
+  const features = previewSource.getFeatures().map(toFeature);
+  const state = recordStore.record.certification_state;
 
-    if (featureObj.geometry.type === "MultiPolygon") {
-      featureObj.geometry.coordinates = featureObj.geometry.coordinates[0];
-      featureObj.geometry.type = "Polygon";
-    }
-
-    const result = await submitNewParcelle(props.recordId, featureObj);
-
-    if (result) {
-      const newFeatures = result.parcelles.features.filter(
-        (f: CartoBioFeature) => !store.all.map((f: CartoBioFeature) => f.id).some((pa: string) => pa === f.id),
-      );
-
-      const format = new GeoJSON();
-      store.setAll(result.parcelles.features);
-
-      for (const newFeature of newFeatures) {
-        props.vectorLayer.getSource()?.addFeature(format.readFeature(newFeature) as Feature);
-      }
-
-      store.select(newFeatures.map((f) => f.id as string));
-    }
+  if (state && state !== "OPERATOR_DRAFT") {
+    queue.value = features.map((f) => ({
+      ...f,
+      id: 1,
+      properties: { ...f.properties, isCertified: state === "CERTIFIED" },
+    }));
+    return;
   }
 
-  showRPGModal.value = false;
-  selectedIds.value = [];
-  previewSource.clear();
+  loading.value = true;
+  for (const f of features) {
+    await submitOne(f);
+  }
+  finishAdd();
+};
+
+const submitQueued = async (res: { properties: object }) => {
+  const [current, ...rest] = queue.value;
+  loading.value = true;
+  await submitOne({ ...current, properties: { ...res.properties } });
   loading.value = false;
-  goToEdit();
+  queue.value = rest;
+  if (!rest.length) finishAdd();
 };
 
 const quitDraw = () => {
