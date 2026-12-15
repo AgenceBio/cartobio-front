@@ -15,13 +15,7 @@ import { sources } from "@/referentiels/imports.js";
 
 const pinia = createTestingPinia({ createSpy: vi.fn });
 
-const activeSources = [
-  sources.TELEPAC,
-  sources.GEOFOLIA,
-  sources.CVI,
-  sources.MESPARCELLES,
-  sources.ANYGEO,
-];
+const activeSources = [sources.TELEPAC, sources.GEOFOLIA, sources.CVI, sources.MESPARCELLES, sources.ANYGEO];
 const operatorSetupActions = [
   {
     id: "source",
