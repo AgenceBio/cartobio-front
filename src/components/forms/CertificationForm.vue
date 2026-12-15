@@ -39,22 +39,35 @@
       </div>
 
       <div class="fr-input-group">
-        <label class="fr-label" for="certification_date_debut"> Date de fin de validité du certificat </label>
+        <label class="fr-label" for="certification_date_fin"> Date de fin de validité du certificat </label>
         <input
           type="date"
           class="fr-input"
-          id="certification_date_debut"
-          name="certification_date_debut"
+          id="certification_date_fin"
+          name="certification_date_fin"
           v-model="patch.certification_date_fin"
           required
         />
+      </div>
+
+      <div v-if="datesCertificationConflict" class="fr-alert fr-alert--error fr-mb-2w">
+        <p class="fr-text--sm">
+          La date de début de validité du certificat doit être antérieure à la date de fin de validité de celui-ci.
+        </p>
       </div>
     </form>
 
     <template #footer>
       <ul class="fr-btns-group fr-btns-group--inline-lg">
         <li>
-          <button class="fr-btn" form="sendoff-form" aria-label="Certifier le parcellaire">Certifier</button>
+          <button
+            class="fr-btn"
+            form="sendoff-form"
+            :disabled="datesCertificationConflict"
+            aria-label="Certifier le parcellaire"
+          >
+            Certifier
+          </button>
         </li>
       </ul>
     </template>
@@ -62,7 +75,7 @@
 </template>
 
 <script setup>
-import { reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import { useFocus } from "@vueuse/core";
 import { certificationDateFin } from "@/referentiels/ab.js";
 import { toDateInputString } from "@/utils/dates.js";
@@ -93,6 +106,13 @@ const patch = reactive({
   certification_date_debut: props.record.certification_date_debut ?? toDateInputString(startDate),
   certification_date_fin: props.record.certification_date_fin ?? toDateInputString(endDate),
 });
+
+const datesCertificationConflict = computed(
+  () =>
+    !!patch.certification_date_debut &&
+    !!patch.certification_date_fin &&
+    new Date(patch.certification_date_debut) >= new Date(patch.certification_date_fin),
+);
 </script>
 
 <style scoped>

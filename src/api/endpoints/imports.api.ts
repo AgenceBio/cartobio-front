@@ -1,5 +1,4 @@
 import { apiClient } from "@/api/client";
-import type { FeatureCollection } from "geojson";
 import type { ImportedFeatureCollection } from "@agencebio/cartobio-types";
 
 async function convertArchive(path: string, archive: File): Promise<ImportedFeatureCollection> {
@@ -17,12 +16,6 @@ export async function getOperatorNcviFeatures({
   numeroBio: string;
 }): Promise<ImportedFeatureCollection> {
   const { data } = await apiClient.get<ImportedFeatureCollection>(`/v2/import/evv/${evv}+${numeroBio}`);
-
-  return data;
-}
-
-export async function pacageLookup(pacage: string): Promise<FeatureCollection> {
-  const { data } = await apiClient.get<FeatureCollection>(`/v2/import/pacage/${pacage}`);
 
   return data;
 }

@@ -18,7 +18,6 @@ const pinia = createTestingPinia({ createSpy: vi.fn });
 const activeSources = [
   sources.TELEPAC,
   sources.GEOFOLIA,
-  sources.RPG,
   sources.CVI,
   sources.MESPARCELLES,
   sources.ANYGEO,
@@ -482,62 +481,6 @@ describe("OperatorSetupFlow", () => {
       await flushPromises();
 
       expect(wrapper.text()).toContain("Erreur inconnue, merci de réessayer plus tard.");
-    });
-  });
-
-  describe("RPG import", () => {
-    it("should render tab content for RPG when selected", async () => {
-      const wrapper = mount(OperatorSetupFlow, {
-        props: {
-          actions: operatorSetupActions,
-          flowId: "source",
-          operator: operator,
-        },
-      });
-
-      // Click on rpg tab
-      await wrapper.find("ul").find(".import-source-tab--RPG").trigger("click");
-      expect(wrapper.text()).toContain(`Vous pouvez importer le dernier Registre parcellaire graphique (RPG) instruit`);
-    });
-
-    it("should handle incorrect PACAGE numbers", async () => {
-      const wrapper = mount(OperatorSetupFlow, {
-        props: {
-          actions: operatorSetupActions,
-          flowId: "source",
-          operator: operator,
-        },
-      });
-
-      // Click on rpg tab
-      await wrapper.find("ul").find(".import-source-tab--RPG").trigger("click");
-      await wrapper.find("#input-pacage").setValue("12345");
-      await wrapper.find(".fr-btn").trigger("click");
-      expect(wrapper.text()).toContain(`Le numéro de PACAGE est composé de minimum 7 chiffres.`);
-    });
-
-    it("should handle correct PACAGE numbers", async () => {
-      const wrapper = mount(OperatorSetupFlow, {
-        props: {
-          actions: operatorSetupActions,
-          flowId: "source",
-          operator: operator,
-        },
-      });
-
-      axios.__createMock.get.mockResolvedValueOnce({
-        data: featureCollectionFixture,
-      });
-
-      // Click on rpg tab
-      await wrapper.find("ul").find(".import-source-tab--RPG").trigger("click");
-      await wrapper.find("#input-pacage").setValue("012345678");
-      await wrapper.find(".fr-btn").trigger("click");
-      await flushPromises();
-
-      expect(axios.__createMock.get).toHaveBeenCalledOnce();
-      const confirmBtn = await wrapper.find(".fr-btn");
-      expect(confirmBtn.exists()).toEqual(true);
     });
   });
 
