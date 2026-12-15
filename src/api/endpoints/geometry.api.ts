@@ -9,10 +9,6 @@ export async function addParcelleVerif(
   return apiClient.post<AddGeometryResponse>(`/v2/geometry/${recordId}/add`, { payload: geojson });
 }
 
-export async function getRPG(rpgData: unknown): Promise<AxiosResponse> {
-  return apiClient.post(`/v2/geometry/rpg`, rpgData);
-}
-
 export async function getGeometryEquals(
   oldRecordId: string,
   newRecordId: string,
