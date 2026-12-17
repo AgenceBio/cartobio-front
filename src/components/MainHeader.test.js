@@ -58,7 +58,7 @@ describe("MainHeader", () => {
         },
       },
     });
-    expect(wrapper.find(".fr-notice").exists()).toEqual(true);
+    expect(wrapper.find(".fr-notice--info").exists()).toEqual(true);
   });
 
   test("without a warning header", async () => {
@@ -70,7 +70,7 @@ describe("MainHeader", () => {
         },
       },
     });
-    expect(wrapper.find(".fr-notice").exists()).toEqual(false);
+    expect(wrapper.find(".fr-notice--info").exists()).toEqual(false);
   });
 
   test("as a guest, on a general audience page", () => {
