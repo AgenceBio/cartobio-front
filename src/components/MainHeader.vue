@@ -326,7 +326,7 @@
         <div class="fr-container">
           <div class="fr-notice__body">
             <p class="fr-notice__title">
-              Après les excès des fêtes, une maintenance est prévu le 12 janvier 2027. Le service ne sera pas
+              Après les excès des fêtes, une maintenance est prévue le 12 janvier 2027. Le service ne sera pas
               disponible. Merci de votre compréhension.
             </p>
           </div>
